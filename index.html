@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine for Dimplee</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle at top, #5c1b78, #160018);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    bottom:-40px;
+    color:rgba(255,120,200,0.6);
+    animation:floatUp 8s linear infinite;
+}
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:0}
+    20%{opacity:1}
+    100%{transform:translateY(-120vh);opacity:0}
+}
+
+/* Phone / chat card */
+.phone{
+    width:330px;
+    height:580px;
+    background:#111;
+    border-radius:28px;
+    box-shadow:0 0 40px rgba(255,0,180,0.45);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+/* Header */
+.header{
+    background:#2b0033;
+    color:#fff;
+    padding:14px;
+    font-weight:600;
+    text-align:center;
+}
+
+/* Chat area */
+.chat{
+    flex:1;
+    padding:12px;
+    overflow-y:auto;
+}
+
+/* Messages */
+.msg{
+    max-width:75%;
+    padding:10px 14px;
+    margin:8px 0;
+    border-radius:18px;
+    font-size:14px;
+    line-height:1.4;
+    opacity:0;
+    animation:show 1s forwards;
+}
+
+.left{
+    background:#2a2a2a;
+    color:#fff;
+    border-top-left-radius:6px;
+}
+
+.right{
+    background:#e91e63;
+    color:#fff;
+    margin-left:auto;
+    border-top-right-radius:6px;
+}
+
+@keyframes show{
+    to{opacity:1}
+}
+
+/* Typing dots */
+.typing{
+    font-size:13px;
+    color:#bbb;
+    margin:6px;
+    opacity:0;
+}
+.typing span{
+    animation:blink 1.4s infinite both;
+}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+
+@keyframes blink{
+    0%{opacity:.2}
+    20%{opacity:1}
+    100%{opacity:.2}
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+    <div class="header">💖 Dimplee</div>
+    <div class="chat" id="chat"></div>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+
+const messages = [
+  { text:"Hey Dimplee ❤️", side:"left", delay:1000 },
+  { text:"I was thinking about you…", side:"left", delay:1800 },
+  { text:"Every single moment 🥺", side:"left", delay:1800 },
+  { text:"You make my days brighter ✨", side:"right", delay:2200 },
+  { text:"My heart calmer 💗", side:"right", delay:1800 },
+  { text:"So I just want to ask you…", side:"left", delay:2200 },
+  { text:"Will you be my Valentine? 💘", side:"right", delay:2500 },
+  { text:"Not just today…", side:"right", delay:1800 },
+  { text:"But forever 💍 — Mad Maan", side:"right", delay:2000 }
+];
+
+let time = 0;
+
+function showTyping(delay){
+    setTimeout(()=>{
+        const t = document.createElement("div");
+        t.className="typing";
+        t.innerHTML='typing<span>.</span><span>.</span><span>.</span>';
+        chat.appendChild(t);
+        chat.scrollTop = chat.scrollHeight;
+        setTimeout(()=>t.remove(),1200);
+    },delay);
+}
+
+messages.forEach(m=>{
+    showTyping(time + m.delay - 800);
+    time += m.delay;
+    setTimeout(()=>{
+        const div=document.createElement("div");
+        div.className=`msg ${m.side}`;
+        div.innerText=m.text;
+        chat.appendChild(div);
+        chat.scrollTop = chat.scrollHeight;
+    },time);
+});
+
+/* Hearts generator */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(14+Math.random()*22)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+},350);
+</script>
+
+</body>
+</html>
